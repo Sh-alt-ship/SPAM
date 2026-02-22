@@ -1,0 +1,27 @@
+import streamlit as st
+import pickle
+
+
+#load saved model & vectorizer
+model = pickle.load(open('model.pkl','rb'))
+cv = pickle.load(open('vectorizer.pkl','rb'))
+
+
+def main():
+    st.title("SMS Spam Classification Application")
+    st.write("This is a Machine Learning application to classify emails as spam or ham.")
+    st.subheader("Classification")
+    user_input=st.text_area("Enter an SMS to classify",height=150)
+    if st.button("Classify"):
+        if user_input:
+            data=[user_input]
+            print(data)
+            vec=cv.transform(data).toarray()
+            result=model.predict(vec)
+            if result[0]==0:
+                st.success("This is not a Spam SMS")
+            else:
+                st.error("This is a Spam SMS")
+        else:
+            st.write("Please enter an SMS to classify.")
+main()
